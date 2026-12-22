@@ -1,0 +1,28 @@
+# 敲门系统. 敲门之后才能访问本机 
+
+[.main]
+namespace= default
+group = doorbell
+enable = 1
+#xdp_dev = enp0s1
+#xdp_mode = xdpgeneric
+
+[.member]
+#root = root_xdp_evob.sgw
+root = root_nf_pre_routing.sgw
+doorbell = leaf_doorbell.sgw
+droplog = leaf_log_ippkt.sgw
+traffic_ipacl = traffic_ipacl.sgw
+pass = leaf_pass.sgw
+
+[.connection]
+droplog = root/1
+traffic_ipacl = root/0
+pass = traffic_ipacl/0
+doorbell = traffic_ipacl/1
+
+#仅对tcp开启门禁, icmp和udp允许通过
+[traffic_ipacl]
+cmd = add rule -a 1 --protocol tcp
+cmd = default slot 0
+

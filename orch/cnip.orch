@@ -1,0 +1,32 @@
+# Only permit china IP visit this computer
+# 仅允许国内IP访问本机
+
+[.main]
+namespace= default
+group = cnip
+enable = 1
+#xdp_dev = eth0
+#xdp_mode = xdpgeneric
+
+[.member]
+root = root_nf_local_in.sgw
+sip_traffic = traffic_sip_simple.sgw
+extract_sip = pipe_extract_sip.data.sgw
+pass = leaf_pass.sgw
+cnip = leaf_cnip_data.sgw
+droplog = leaf_log_ippkt.sgw
+
+[.connection]
+droplog = root/1
+sip_traffic = root/0
+pass = sip_traffic/0
+extract_sip = sip_traffic/1
+cnip = extract_sip/0
+
+[sip_traffic]
+cmd = add 192.168.0.0/16 0
+cmd = add 172.16.0.0/12 0
+cmd = add 10.0.0.0/8 0
+cmd = add 127.0.0.0/8 0
+cmd = default slot 1
+

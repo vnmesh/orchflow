@@ -1,0 +1,40 @@
+# Only permit packet input:
+#  ICMP
+#  TCP dport: 22 80 443
+#  UDP sport/dport: 53 67 68
+
+[.main]
+namespace = default
+group = ipacl 
+enable = 1
+#xdp_dev=eth0
+#xdp_mode = xdpgeneric
+
+[.member]
+root = root_nf_local_in.sgw
+triode = traffic_triode.sgw
+ipacl = leaf_ipacl.sgw
+ipproto = traffic_ip_protocol.sgw
+drop = leaf_drop.sgw
+drop_syn = leaf_drop_syn.sgw
+droplog = leaf_log_ippkt.sgw
+
+[.connection]
+droplog = root/1
+triode = root/0
+ipacl = triode/0
+ipproto = triode/2
+drop_syn = ipproto/6
+drop = ipproto/0
+
+[ipacl]
+cmd = add rule -a permit -t icmp
+cmd = add rule -a permit -t tcp --dport 22
+cmd = add rule -a permit -t tcp --dport 80
+cmd = add rule -a permit -t tcp --dport 443
+cmd = add rule -a permit -t udp --dport 53
+cmd = add rule -a permit -t udp --dport 67-68
+cmd = add rule -a permit -t udp --sport 53
+cmd = add rule -a permit -t udp --sport 67-68
+cmd = default action deny
+

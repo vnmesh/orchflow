@@ -1,0 +1,31 @@
+# Only allow specific processes to access the network
+# 仅允许指定进程和访问网络
+
+[.main]
+namespace = default
+group = proc
+enable = 1
+
+[.member]
+root = root_nf_local_out.sgw
+droplog = leaf_log_ippkt.sgw
+proc_name = traffic_proc_name.sgw
+drop = leaf_drop.sgw
+pass = leaf_pass.sgw
+
+[.connection]
+droplog = root/1
+proc_name = root/0
+drop = proc_name/0
+pass = proc_name/1
+
+[proc_name]
+cmd = add rule 1 sshd
+cmd = add rule 1 sftp-server
+cmd = add rule 1 sudo
+cmd = add rule 1 systemd-resolve
+cmd = add rule 1 systemd-network
+cmd = add rule 1 swapper/*
+cmd = add rule 1 ksoftirqd/*
+cmd = default slot 0
+
