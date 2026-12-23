@@ -36,3 +36,12 @@ sudo klctool unload group ipacl
 sudo klctool unload group cnip
 
 ```
+
+# 说明
+| 名称 | 说明 |
+| --- | --- |
+| orch/ipacl.orch | IPACl功能 |
+| orch/cnip.orch | 仅允许国内IP访问本机 |
+| orch/doorbell.orch | 敲门系统. 敲门之后才能访问本机 |
+| orch/proc.orch | 仅允许指定名字的进程访问网络 |
+
