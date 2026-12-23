@@ -109,7 +109,7 @@ extract_sip = sip_traffic/1
 cnip = extract_sip/0
 
 # 对sip_traffic实例进行配置, 指导不同流量进入不同槽位
-[proc]
+[sip_traffic]
 cmd = add 192.168.0.0/16 0
 cmd = add 172.16.0.0/12 0
 cmd = add 10.0.0.0/8 0

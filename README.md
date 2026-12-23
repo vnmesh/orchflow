@@ -100,7 +100,7 @@ extract_sip = sip_traffic/1
 cnip = extract_sip/0
 
 # Configure the sip_traffic instance to direct different traffic to different slots
-[proc]
+[sip_traffic]
 cmd = add 192.168.0.0/16 0
 cmd = add 172.16.0.0/12 0
 cmd = add 10.0.0.0/8 0
