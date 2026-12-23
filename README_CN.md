@@ -10,7 +10,10 @@ OrchFlow是一款基于基于KCL的内核可编排组件库.
 
 # 使用示例
 ```
-# 安装KLC
+# 编译KLC
+sudo ./build_klc.sh
+
+# 加载KLC到内核
 sudo ./install_klc.sh
 
 # 加载cnip和ipacl两个示例
