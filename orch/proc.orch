@@ -9,17 +9,17 @@ enable = 1
 [.member]
 root = root_nf_local_out.sgw
 droplog = leaf_log_ippkt.sgw
-proc_name = traffic_proc_name.sgw
+proc = traffic_proc_name.sgw
 drop = leaf_drop.sgw
 pass = leaf_pass.sgw
 
 [.connection]
 droplog = root/1
-proc_name = root/0
-drop = proc_name/0
-pass = proc_name/1
+proc = root/0
+drop = proc/0
+pass = proc/1
 
-[proc_name]
+[proc]
 cmd = add rule 1 sshd
 cmd = add rule 1 sftp-server
 cmd = add rule 1 sudo
