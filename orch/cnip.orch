@@ -5,6 +5,7 @@
 namespace= default
 group = cnip
 enable = 1
+statistics_enable = 0
 #xdp_dev = eth0
 #xdp_mode = xdpgeneric
 
@@ -29,4 +30,7 @@ cmd = add 172.16.0.0/12 0
 cmd = add 10.0.0.0/8 0
 cmd = add 127.0.0.0/8 0
 cmd = default slot 1
+
+[droplog]
+statistics_enable = 1
 

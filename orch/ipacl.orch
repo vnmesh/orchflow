@@ -7,6 +7,7 @@
 namespace = default
 group = ipacl 
 enable = 1
+statistics_enable = 0
 #xdp_dev=eth0
 #xdp_mode = xdpgeneric
 
@@ -37,4 +38,7 @@ cmd = add rule -a permit -t udp --dport 67-68
 cmd = add rule -a permit -t udp --sport 53
 cmd = add rule -a permit -t udp --sport 67-68
 cmd = default action deny
+
+[droplog]
+statistics_enable = 1
 

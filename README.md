@@ -2,12 +2,12 @@
 OrchFlow is a KCL-based kernel orchestration component library.
 
 # Features
-1. Simple: No development required — just write configuration files
-2. Flexible: Like stacking building blocks — components can be combined and disassembled freely
-3. Hot update: Replace components without affecting the overall operation
-4. Canary update: Load different versions of components simultaneously and direct different traffic to different components for canary deployment
-5. Isolation: Create multiple namespaces and workgroups to work together
-6. Stability: Services built with stable foundational components naturally have good stability
+1. Flexible: Like stacking building blocks — components can be combined, disassembled, and modified at any time
+2. Simple: No development required — just write configuration files, lowering the difficulty of building kernel functionality
+3. Compatible: The component library is compatible with multiple kernel versions
+4. Hot update: Replace components online without affecting the overall operation
+5. Canary: Load different versions of components simultaneously and direct different traffic to different components for canary deployment
+6. Stable: Services built with stable foundational components naturally have good stability
 
 # Usage Example
 ```

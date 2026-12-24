@@ -4,6 +4,7 @@
 namespace= default
 group = doorbell
 enable = 1
+statistics_enable = 0
 #xdp_dev = enp0s1
 #xdp_mode = xdpgeneric
 
@@ -25,4 +26,7 @@ doorbell = traffic_ipacl/1
 [traffic_ipacl]
 cmd = add rule -a 1 --protocol tcp
 cmd = default slot 0
+
+[droplog]
+statistics_enable = 1
 

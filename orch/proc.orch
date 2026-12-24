@@ -5,6 +5,7 @@
 namespace = default
 group = proc
 enable = 1
+statistics_enable = 0
 
 [.member]
 root = root_nf_local_out.sgw
@@ -28,4 +29,7 @@ cmd = add rule 1 systemd-network
 cmd = add rule 1 swapper/*
 cmd = add rule 1 ksoftirqd/*
 cmd = default slot 0
+
+[droplog]
+statistics_enable = 1
 

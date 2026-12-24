@@ -1,0 +1,27 @@
+# Set IP packet dscp
+
+[.main]
+namespace = default
+group = dscp
+enable = 1
+statistics_enable = 0
+#xdp_dev=eth0
+#xdp_mode = xdpgeneric
+
+[.member]
+root = root_nf_local_out.sgw
+dscp = pipe_set_dscp.sgw
+ipacl = leaf_ipacl.sgw
+
+[.connection]
+dscp = root/0
+ipacl = dscp/0
+
+[ipacl]
+# set tcp:80 dscp to 11
+cmd = add rule -a 0xff11 -t tcp --sport 80
+# set tcp:443 dscp to 12
+cmd = add rule -a 0xff12 -t tcp --sport 443
+# don't modify dscp
+cmd = default action permit
+
