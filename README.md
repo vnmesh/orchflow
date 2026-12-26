@@ -78,7 +78,7 @@ sip_traffic = traffic_sip_simple.sgw
 extract_sip = pipe_extract_sip.data.sgw
 
 # Load the cnip instance, which determines whether an IP is a Chinese IP
-cnip = leaf_cnip_data.sgw
+cnip = leaf_cnip_lpm.sgw
 
 # Load the pass instance, which allows packets to pass through
 pass = leaf_pass.sgw

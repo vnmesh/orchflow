@@ -87,7 +87,7 @@ sip_traffic = traffic_sip_simple.sgw
 extract_sip = pipe_extract_sip.data.sgw
 
 #加载cnip实例, 判断IP是否中国IP
-cnip = leaf_cnip_data.sgw
+cnip = leaf_cnip_lpm.sgw
 
 #加载pass实例, 允许报文通过
 pass = leaf_pass.sgw
